@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-ledger-50 text-slate-900 font-body antialiased;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+.font-nums {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::selection {
+  background-color: #D1AA66;
+  color: #0E1E33;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #AFC9A6 transparent;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background-color: #AFC9A6; border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Visible keyboard focus everywhere, per accessibility floor */
+:focus-visible {
+  outline: 2px solid #B98A3E;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+.ledger-card {
+  @apply bg-white border border-ledger-200 rounded-card shadow-paper;
+}
+
+.ledger-rule {
+  border-bottom: 1px solid theme('colors.ledger.200');
+}
